@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Macson Obeko — AI Student Engineer · Go · Python</title>
+<meta name="description" content="Macson Obeko — Civil Engineering graduate turned software engineer. Go, Python and the terminal, training through Learn2Earn. Seeking an AI engineering or cybersecurity internship.">
+<meta property="og:title" content="Macson Obeko — AI Student Engineer">
+<meta property="og:description" content="From building structures to building software. Go · Python · Terminal · AI & Security.">
+<meta property="og:image" content="https://macsonfleek.github.io/assets/og.jpg">
+<meta name="theme-color" content="#0a0d12">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("mo-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){document.documentElement.dataset.theme="dark"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: precise, calm, quietly bold — an engineer who measures twice and ships once
+   IDEA: a blueprint. A civil engineer's drawing sheet becomes a software engineer's portfolio — the bridge's joints become network nodes
+   PICTURE: his portrait in a drafting frame with dimension lines and an engineering title block, over a truss bridge that draws itself
+   COLOUR and TYPE: blueprint night #0a0d12 / drafting paper #eef2f6, blueprint cyan #4cc3ff, safety amber #ffb020; Archivo display, IBM Plex Sans + Mono
+   LAYOUT: nav → hero sheet → spec strip → about + spec cards → work (live go-reloaded demo) → interactive terminal → skills → journey → contact */
+:root{--bg:#0a0d12;--bg2:#0f141b;--card:#121923;--ink:#e9eef5;--ink2:#aab4c3;--mute:#6f7b8d;--line:#ffffff14;--grid:#4cc3ff12;--cyan:#4cc3ff;--amber:#ffb020;--ok:#3ddc97;color-scheme:dark}
+[data-theme=light]{--bg:#eef2f6;--bg2:#e4eaf1;--card:#ffffff;--ink:#0d1726;--ink2:#3d4a5c;--mute:#738196;--line:#0d172618;--grid:#1f6fb21a;--cyan:#1673c7;--amber:#d98500;--ok:#11905c;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip;transition:background-color .5s,color .5s}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px),linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:120px 120px,120px 120px,24px 24px,24px 24px;opacity:.9}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+h1,h2,h3{font-family:Archivo,sans-serif;margin:0;letter-spacing:-.02em;line-height:.95}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,44px)}
+.mono{font:500 12px "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.tag{display:inline-flex;align-items:center;gap:8px;padding:5px 10px;border:1px solid var(--line);border-radius:4px;font:500 11.5px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);background:var(--card)}
+.tag i{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 var(--ok);animation:ping 2.4s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 8px transparent}}
+.btn{position:relative;display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 22px;border-radius:6px;font:600 15px "IBM Plex Sans",sans-serif;text-decoration:none;border:1.5px solid var(--ink);overflow:hidden;isolation:isolate;transition:color .35s,border-color .35s,transform .25s}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--amber);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.btn:hover{color:#0a0d12;border-color:var(--amber)}
+.btn:hover::before{transform:none}
+.btn.p{background:var(--cyan);border-color:var(--cyan);color:#06121c}
+.js .up{opacity:0;transform:translateY(40px);transition:opacity 1s,transform 1s cubic-bezier(.2,.9,.2,1)}
+.js .up.in{opacity:1;transform:none}
+.sec{position:relative;padding:clamp(80px,11vw,150px) 0}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:18px;flex-wrap:wrap;margin-bottom:clamp(30px,4vw,54px);padding-bottom:16px;border-bottom:1px solid var(--line)}
+.sh h2{font-size:clamp(40px,6vw,84px);font-weight:900;text-transform:uppercase;letter-spacing:-.03em}
+.sh h2 em{font-style:normal;color:var(--cyan)}
+.sh .n{font:600 13px "IBM Plex Mono",monospace;color:var(--amber)}
+
+/* cursor */
+.xh{position:fixed;left:0;top:0;z-index:90;pointer-events:none;width:34px;height:34px;transform:translate(-50%,-50%);opacity:0;transition:opacity .3s}
+.xh.on{opacity:1}
+.xh::before,.xh::after{content:"";position:absolute;background:var(--amber)}
+.xh::before{left:50%;top:0;bottom:0;width:1px}
+.xh::after{top:50%;left:0;right:0;height:1px}
+.xh b{position:absolute;left:24px;top:22px;font:500 10px "IBM Plex Mono",monospace;color:var(--amber);white-space:nowrap}
+.xh.hov{width:54px;height:54px}
+.xh.hov::before,.xh.hov::after{opacity:0}
+.xh.hov i{position:absolute;inset:0;border:1.5px solid var(--amber);border-radius:50%}
+@media (hover:none),(pointer:coarse){.xh{display:none}}
+
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:transform .45s,background .3s}
+.nav.solid{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav.hide{transform:translateY(-105%)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 18px Archivo,sans-serif;letter-spacing:-.02em}
+.logo i{width:36px;height:36px;display:grid;place-items:center;border:1.5px solid var(--cyan);color:var(--cyan);font:700 13px "IBM Plex Mono",monospace;font-style:normal;border-radius:4px;position:relative}
+.logo i::after{content:"";position:absolute;right:-5px;bottom:-5px;width:8px;height:8px;background:var(--amber)}
+.nl{display:flex;align-items:center;gap:4px}
+.nl a{padding:8px 12px;text-decoration:none;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.06em;color:var(--ink2);border-radius:4px;transition:color .2s,background .2s}
+.nl a:hover,.nl a.on{color:var(--ink);background:var(--card)}
+.nl a span{color:var(--amber)}
+.tg{width:42px;height:42px;border-radius:6px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer;margin-left:6px}
+.tg svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+[data-theme=dark] .tg .sun,[data-theme=light] .tg .moon{display:none}
+@media (max-width:860px){.nl a.hm{display:none}}
+
+/* hero */
+.hero{position:relative;min-height:100svh;padding:110px 0 30px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.truss{position:absolute;left:0;right:0;bottom:4%;width:100%;height:46%;z-index:0;opacity:.5;pointer-events:none}
+.truss path{fill:none;stroke:var(--cyan);stroke-width:1.2;stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset 2.6s cubic-bezier(.6,.1,.2,1)}
+.ready .truss path{stroke-dashoffset:0}
+.truss circle{fill:var(--bg);stroke:var(--cyan);stroke-width:1.5;opacity:0;transition:opacity .6s 2s}
+.ready .truss circle{opacity:1}
+.truss circle.hot{fill:var(--amber);stroke:var(--amber)}
+.hg{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(24px,5vw,70px);align-items:center}
+.sheet{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.hero h1{font-size:clamp(58px,10vw,148px);font-weight:900;text-transform:uppercase;letter-spacing:-.045em;line-height:.86}
+.hero h1 .row{display:block;overflow:hidden}
+.hero h1 .ch{display:inline-block;transform:translateY(105%);transition:transform 1s cubic-bezier(.2,.9,.2,1)}
+.ready .hero h1 .ch{transform:none}
+.hero h1 .o{color:transparent;-webkit-text-stroke:2px var(--ink)}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.role{display:flex;align-items:center;gap:12px;margin:22px 0 0;font:500 clamp(14px,1.4vw,17px) "IBM Plex Mono",monospace;color:var(--cyan)}
+.role::before{content:"";width:34px;height:2px;background:var(--amber)}
+.role .cur{display:inline-block;width:9px;height:1.1em;background:var(--cyan);vertical-align:-3px;margin-left:3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.lede{max-width:48ch;margin:20px 0 28px;color:var(--ink2);font-size:clamp(16px,1.5vw,18.5px)}
+.lede b{color:var(--ink)}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.frame{position:relative;justify-self:center;width:min(380px,82vw);opacity:0;transform:translateY(30px);transition:opacity 1s .4s,transform 1.2s .4s cubic-bezier(.2,.9,.2,1)}
+.ready .frame{opacity:1;transform:none}
+.photo{position:relative;aspect-ratio:540/700;overflow:hidden;border:1.5px solid var(--cyan);background:var(--bg2)}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%;filter:grayscale(.15) contrast(1.05);transition:transform .2s ease-out}
+.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 60%,#0a0d12cc);pointer-events:none}
+.photo .scan{position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);top:0;animation:scan 4.5s ease-in-out infinite;z-index:2;opacity:.8}
+@keyframes scan{50%{top:100%}}
+.tick{position:absolute;width:16px;height:16px;border-color:var(--amber);border-style:solid;border-width:0}
+.tick.a{left:-8px;top:-8px;border-left-width:2px;border-top-width:2px}.tick.b{right:-8px;top:-8px;border-right-width:2px;border-top-width:2px}
+.tick.c{left:-8px;bottom:-8px;border-left-width:2px;border-bottom-width:2px}.tick.d{right:-8px;bottom:-8px;border-right-width:2px;border-bottom-width:2px}
+.dim{position:absolute;font:500 10.5px "IBM Plex Mono",monospace;color:var(--mute);display:flex;align-items:center;gap:6px}
+.dim.top{left:0;right:0;top:-30px;justify-content:center}
+.dim.top::before,.dim.top::after{content:"";flex:1;height:1px;background:var(--mute);opacity:.6}
+.dim.side{top:0;bottom:0;right:-34px;writing-mode:vertical-rl;justify-content:center}
+.dim.side::before,.dim.side::after{content:"";flex:1;width:1px;background:var(--mute);opacity:.6}
+.tb{display:grid;grid-template-columns:repeat(4,1fr);border:1.5px solid var(--cyan);border-top:0;background:var(--card)}
+.tb div{padding:8px 10px;border-right:1px solid var(--line)}
+.tb div:last-child{border-right:0}
+.tb small{display:block;font:500 9px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--mute)}
+.tb b{font:600 11.5px "IBM Plex Mono",monospace;color:var(--ink)}
+.tb b.ok{color:var(--ok)}
+.hb{position:relative;z-index:1;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:48px;padding-top:16px;border-top:1px dashed var(--line)}
+@media (max-width:520px){.tb{grid-template-columns:repeat(2,1fr)}.tb div:nth-child(2){border-right:0}.tb div:nth-child(-n+2){border-bottom:1px solid var(--line)}.sheet .tag{font-size:10.5px}}
+@media (max-width:900px){.hg{grid-template-columns:1fr}.frame{order:-1;width:min(270px,66vw);margin:26px 0 10px}.dim.side{right:-26px}.truss{height:30%;opacity:.35}}
+
+/* spec strip */
+.strip{border-block:1px solid var(--line);background:var(--bg2);overflow:hidden;white-space:nowrap;padding:18px 0}
+.strip .t{display:inline-flex;animation:mq 40s linear infinite}
+.strip span{font:800 clamp(24px,3.4vw,44px)/1 Archivo,sans-serif;text-transform:uppercase;letter-spacing:-.02em;padding-right:34px}
+.strip span b{color:var(--amber);font-size:.55em;vertical-align:.3em;margin-left:34px}
+.strip span:nth-child(even){color:transparent;-webkit-text-stroke:1.2px var(--ink)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* about */
+.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,70px);align-items:start}
+.ab .big{font:700 clamp(24px,2.8vw,38px)/1.22 Archivo,sans-serif;letter-spacing:-.02em;margin:0 0 22px}
+.ab .big em{font-style:normal;color:var(--cyan)}
+.ab p{color:var(--ink2);margin:0 0 14px}
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.spec{position:relative;padding:22px 20px;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.spec::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--cyan)}
+.spec:nth-child(2)::before,.spec:nth-child(3)::before{background:var(--amber)}
+.spec .mono{display:block;font-size:10.5px;margin-bottom:10px}
+.spec b{display:block;font:900 clamp(40px,4.4vw,60px)/.9 Archivo,sans-serif;letter-spacing:-.04em}
+.spec b sup{font-size:.4em;color:var(--amber);vertical-align:top}
+.spec p{margin:8px 0 0;font-size:14px;color:var(--ink2)}
+@media (max-width:860px){.ab{grid-template-columns:1fr}}
+@media (max-width:420px){.specs{grid-template-columns:1fr}}
+
+/* work */
+.pj{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card);margin-bottom:22px}
+.pj .tx{padding:clamp(22px,3vw,38px);display:flex;flex-direction:column;gap:12px}
+.pj .no{font:600 13px "IBM Plex Mono",monospace;color:var(--amber)}
+.pj h3{font-size:clamp(30px,3.6vw,48px);font-weight:900;text-transform:uppercase;letter-spacing:-.03em}
+.pj p{margin:0;color:var(--ink2)}
+.pj ul{margin:0;padding-left:0;list-style:none;display:grid;gap:7px}
+.pj li{position:relative;padding-left:20px;color:var(--ink2);font-size:15px}
+.pj li::before{content:"▸";position:absolute;left:0;color:var(--cyan)}
+.pj code{font:500 13px "IBM Plex Mono",monospace;padding:1px 6px;border-radius:4px;background:var(--bg2);border:1px solid var(--line);color:var(--ink)}
+.pj li.next::before{content:"◌";color:var(--amber)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.lk{display:flex;gap:18px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.lk a{font-weight:600;text-decoration:none;border-bottom:2px solid var(--amber)}
+.demo{background:var(--bg2);border-left:1px solid var(--line);padding:clamp(18px,2.6vw,30px);display:flex;flex-direction:column;gap:12px}
+.demo label{font:500 11px "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.demo textarea{width:100%;min-height:110px;resize:vertical;padding:14px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:14px/1.55 "IBM Plex Mono",monospace}
+.demo textarea:focus{outline:none;border-color:var(--cyan)}
+.out{min-height:80px;padding:14px;border-radius:6px;border:1px dashed var(--cyan);background:color-mix(in srgb,var(--cyan) 7%,transparent);font:14px/1.55 "IBM Plex Mono",monospace;color:var(--ink);white-space:pre-wrap;word-break:break-word}
+.out mark{background:color-mix(in srgb,var(--amber) 30%,transparent);color:var(--ink);border-radius:3px;padding:0 3px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{padding:6px 11px;border-radius:4px;border:1px solid var(--line);background:var(--card);font:500 12px "IBM Plex Mono",monospace;cursor:pointer}
+.chips button:hover{border-color:var(--amber);color:var(--amber)}
+.tree{background:var(--bg2);border-left:1px solid var(--line);padding:clamp(18px,2.6vw,30px);font:13.5px/1.75 "IBM Plex Mono",monospace;color:var(--ink2);white-space:pre;overflow:auto}
+.tree b{color:var(--cyan);font-weight:500}.tree i{color:var(--amber);font-style:normal}
+@media (max-width:860px){.pj{grid-template-columns:1fr}.demo,.tree{border-left:0;border-top:1px solid var(--line)}}
+
+/* terminal */
+.term{border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#06090d;box-shadow:0 40px 90px #0007;color:#d7e3f2}
+.term .bar{display:flex;align-items:center;gap:8px;padding:11px 14px;background:#0e141c;border-bottom:1px solid #ffffff10;font:500 12px "IBM Plex Mono",monospace;color:#7d8aa0}
+.term .bar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.term .bar i:nth-child(2){background:#febc2e}.term .bar i:nth-child(3){background:#28c840;margin-right:10px}
+.term .body{height:min(420px,60vh);overflow-y:auto;padding:16px 18px;font:14px/1.65 "IBM Plex Mono",monospace}
+.term .ln{white-space:pre-wrap;word-break:break-word}
+.term .pr{color:#3ddc97}.term .pr b{color:#4cc3ff;font-weight:500}
+.term .c{color:#ffb020}.term .m{color:#7d8aa0}.term .h{color:#4cc3ff}
+.term form{display:flex;gap:8px;align-items:center}
+.term input{flex:1;background:none;border:0;outline:0;color:#fff;font:14px "IBM Plex Mono",monospace;caret-color:#ffb020}
+.qk{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.qk button{padding:7px 12px;border-radius:4px;border:1px solid var(--line);background:var(--card);font:500 12.5px "IBM Plex Mono",monospace;cursor:pointer}
+.qk button:hover{border-color:var(--cyan);color:var(--cyan)}
+
+/* skills */
+.sk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.sb{padding:22px;border:1px solid var(--line);border-radius:8px;background:var(--card);position:relative}
+.sb .mono{display:block;margin-bottom:6px;color:var(--amber)}
+.sb h3{font-size:22px;font-weight:800;margin-bottom:14px}
+.sb ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.sb li{display:flex;justify-content:space-between;gap:10px;padding-bottom:8px;border-bottom:1px dashed var(--line);font-size:15px}
+.sb li span{font:500 10.5px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ok)}
+.sb li span.l{color:var(--amber)}
+@media (max-width:980px){.sk{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.sk{grid-template-columns:1fr}}
+
+/* journey */
+.jr{position:relative}
+.jr .rail{position:absolute;left:23px;top:10px;bottom:10px;width:2px;background:var(--line)}
+.jr .rail span{display:block;width:100%;height:0;background:linear-gradient(var(--cyan),var(--amber))}
+.st{position:relative;display:grid;grid-template-columns:48px minmax(0,220px) minmax(0,1fr);gap:22px;padding:26px 0;border-bottom:1px solid var(--line);align-items:start}
+.st .dot{width:48px;height:48px;border-radius:6px;display:grid;place-items:center;background:var(--card);border:1.5px solid var(--cyan);font:600 14px "IBM Plex Mono",monospace;color:var(--cyan);position:relative;z-index:1}
+.st.next .dot{border-color:var(--amber);color:var(--amber);border-style:dashed}
+.st h3{font-size:clamp(22px,2.4vw,30px);font-weight:800}
+.st .org{margin-top:6px;color:var(--cyan);font-weight:600}
+.st.next .org{color:var(--amber)}
+.st p{margin:0;color:var(--ink2)}
+@media (max-width:760px){.st{grid-template-columns:48px minmax(0,1fr);gap:16px}.st>p{grid-column:2}}
+
+/* contact */
+.ct{padding:clamp(90px,12vw,170px) 0 40px;text-align:center}
+.ct h2{font-size:clamp(46px,9vw,140px);font-weight:900;text-transform:uppercase;letter-spacing:-.05em;line-height:.85}
+.ct h2 .o{color:transparent;-webkit-text-stroke:2px var(--ink)}
+.ct h2 em{font-style:normal;color:var(--amber)}
+.ct p{max-width:52ch;margin:24px auto 0;color:var(--ink2)}
+.mail{display:inline-flex;align-items:center;gap:12px;margin-top:30px;flex-wrap:wrap;justify-content:center}
+.mail a{font:800 clamp(20px,3vw,36px) Archivo,sans-serif;text-decoration:none;border-bottom:3px solid var(--cyan)}
+.mail button{min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--line);background:var(--card);font:500 13px "IBM Plex Mono",monospace;cursor:pointer}
+.soc{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:28px}
+footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:90px;padding:22px clamp(18px,4vw,44px) 28px;border-top:1px solid var(--line);font:500 11.5px "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .up{opacity:1;transform:none}.hero h1 .ch{transform:none}.frame{opacity:1;transform:none}.truss path{stroke-dashoffset:0}.truss circle{opacity:1}}
+</style>
+</head>
+<body>
+<div class="xh" id="xh" aria-hidden="true"><i></i><b id="xy">x:0 y:0</b></div>
+
+<nav class="nav" id="nav" aria-label="Main"><div class="wrap">
+  <a class="logo" href="#top"><i>MO</i>Macson Obeko</a>
+  <div class="nl" id="nl">
+    <a class="hm" href="#about"><span>01</span> About</a>
+    <a class="hm" href="#work"><span>02</span> Work</a>
+    <a class="hm" href="#terminal"><span>03</span> Terminal</a>
+    <a class="hm" href="#journey"><span>04</span> Journey</a>
+    <a href="cv.html">CV ↗</a>
+    <button class="tg" id="tg" type="button" aria-label="Toggle light and dark theme"><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+  </div>
+</div></nav>
+
+<header class="hero" id="top">
+  <svg class="truss" id="truss" viewBox="0 0 1400 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+  <div class="wrap">
+    <div class="hg">
+      <div>
+        <div class="sheet"><span class="tag">Sheet 01 — Profile</span><span class="tag"><i></i>Open to internships</span></div>
+        <h1 aria-label="Macson Obeko"><span class="row" aria-hidden="true">MACSON</span><span class="row" aria-hidden="true">OBEKO<em>.</em></span></h1>
+        <p class="role"><span id="typed"></span><span class="cur" aria-hidden="true"></span></p>
+        <p class="lede">Civil engineer by degree, software engineer by choice. I trained to design structures that hold — now I build <b>software that holds</b>, in <b>Go</b> and <b>Python</b>, on my way to <b>AI engineering</b> and <b>cybersecurity</b>.</p>
+        <div class="cta"><a class="btn p" href="#work">View my work ↓</a><a class="btn" href="cv.html">Download CV</a><a class="btn" href="https://github.com/macsonfleek" target="_blank" rel="noopener">GitHub ↗</a></div>
+      </div>
+      <figure class="frame" style="margin:0">
+        <span class="dim top">540 × 700 — PORTRAIT</span>
+        <span class="dim side">SCALE 1 : 1</span>
+        <div class="photo"><img id="pimg" src="assets/macson.jpg" alt="Portrait of Macson Obeko"><span class="scan" aria-hidden="true"></span></div>
+        <div class="tb"><div><small>DRAWN BY</small><b>M. OBEKO</b></div><div><small>BASE</small><b>LAGOS</b></div><div><small>REV</small><b>2026</b></div><div><small>STATUS</small><b class="ok">OPEN</b></div></div>
+        <span class="tick a"></span><span class="tick b"></span><span class="tick c"></span><span class="tick d"></span>
+      </figure>
+    </div>
+    <div class="hb mono"><span>Lagos, Nigeria · open to relocation</span><span>Learn2Earn · 2026</span><span>Scroll ↓</span></div>
+  </div>
+</header>
+
+<div class="strip" aria-hidden="true"><div class="t" id="strip"></div></div>
+
+<main>
+<section class="sec" id="about" aria-labelledby="aH">
+  <div class="wrap">
+    <div class="sh up"><h2 id="aH">From bridges <em>to builds</em></h2><span class="n">01 / About</span></div>
+    <div class="ab">
+      <div class="up">
+        <p class="big">I studied how structures carry load. Now I study how <em>software</em> carries it.</p>
+        <p>I graduated in <b>Civil Engineering</b> from Delta State University in 2025. Engineering taught me to break big problems into parts, check every calculation, and respect the details that keep things standing.</p>
+        <p>Today I'm an intern in the <b>Learn2Earn</b> programme — a 24-month software engineering track — writing <b>Go</b> and learning <b>Python</b>, working comfortably from the terminal.</p>
+        <p>Where I'm heading: <b>AI engineering</b> or <b>cybersecurity</b> — building systems that are smart, and keeping them safe.</p>
+      </div>
+      <div class="specs up">
+        <div class="spec"><span class="mono">Degree</span><b>B.Eng</b><p>Civil Engineering, Delta State University — class of 2025</p></div>
+        <div class="spec"><span class="mono">Programme</span><b><span data-count="24">0</span><sup>MO</sup></b><p>Learn2Earn software engineering internship, since Feb 2026</p></div>
+        <div class="spec"><span class="mono">Go projects</span><b data-count="2">0</b><p>go-reloaded and a full month of Go training work</p></div>
+        <div class="spec"><span class="mono">GitHub</span><b><span data-count="27">0</span></b><p>public repositories · Pull Shark ×2 and Pair Extraordinaire achievements</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="work" aria-labelledby="wH" style="padding-top:0">
+  <div class="wrap">
+    <div class="sh up"><h2 id="wH">Selected <em>work</em></h2><span class="n">02 / Work</span></div>
+
+    <article class="pj up">
+      <div class="tx">
+        <span class="no">Project 01 · Go</span>
+        <h3>go-reloaded</h3>
+        <p>A Go command-line tool that reads a text file and automatically corrects it, using only Go's standard library.</p>
+        <ul>
+          <li>Converts hexadecimal, binary and octal numbers to decimal — <code>1E (hex)</code> → 30</li>
+          <li>Uppercases words with <code>(up)</code></li>
+          <li>Reads input from a file, validates the command-line arguments</li>
+          <li class="next">Next: punctuation &amp; spacing fixes, (low), (cap) and camel case</li>
+        </ul>
+        <div class="tags"><span class="tag">Go</span><span class="tag">strings</span><span class="tag">strconv</span><span class="tag">os</span><span class="tag">file I/O</span></div>
+        <div class="lk"><a href="https://github.com/macsonfleek/EXTRA-FELLOW/tree/main/MONTH1/WEEK4/go-reloaded-v2" target="_blank" rel="noopener">View code ↗</a></div>
+      </div>
+      <div class="demo" data-cursor>
+        <label for="din">Try it — type text with (hex), (bin), (oct) or (up)</label>
+        <textarea id="din" spellcheck="false">1E (hex) files were added. It has been 10 (bin) years. Ready, set, go (up) !</textarea>
+        <div class="chips" id="dchips"></div>
+        <label>Output</label>
+        <div class="out" id="dout" aria-live="polite"></div>
+      </div>
+    </article>
+
+    <article class="pj up">
+      <div class="tx">
+        <span class="no">Project 02 · Go + command line</span>
+        <h3>EXTRA-FELLOW</h3>
+        <p>My month-one training log: daily Go exercises and terminal practice, organised week by week.</p>
+        <ul>
+          <li>Data types, conditionals, loops and <code>range</code></li>
+          <li>Functions, pointers and zero values</li>
+          <li>Navigating the file system and running everyday commands without a mouse</li>
+          <li>Week 4: the first version of go-reloaded</li>
+        </ul>
+        <div class="tags"><span class="tag">Go</span><span class="tag">terminal</span><span class="tag">git</span></div>
+        <div class="lk"><a href="https://github.com/macsonfleek/EXTRA-FELLOW" target="_blank" rel="noopener">View code ↗</a></div>
+      </div>
+      <pre class="tree" aria-label="Project folder structure"><b>EXTRA-FELLOW/</b>
+└── <b>MONTH1/</b>
+    ├── <b>WEEK1/</b>  go-datatypes  <i># variables & types</i>
+    ├── <b>WEEK2/</b>  conditionals · theFor · rangeRecap
+    ├── <b>WEEK3/</b>  functions · loop-problems · zero-values
+    └── <b>WEEK4/</b>
+        └── <b>go-reloaded-v2/</b>
+            ├── main.go      <i># the pipeline</i>
+            ├── base.go      <i># hex · bin · oct</i>
+            ├── case.go      <i># (up)</i>
+            ├── cmd.go       <i># argument checks</i>
+            └── file-ops.go  <i># read the file</i></pre>
+    </article>
+  </div>
+</section>
+
+<section class="sec" id="terminal" aria-labelledby="tH" style="padding-top:0">
+  <div class="wrap">
+    <div class="sh up"><h2 id="tH">Talk to my <em>terminal</em></h2><span class="n">03 / Terminal</span></div>
+    <div class="term up">
+      <div class="bar"><i></i><i></i><i></i>macson@lagos: ~</div>
+      <div class="body" id="tbody">
+        <div id="tlog"></div>
+        <form id="tform" autocomplete="off"><span class="pr">macson@lagos:<b>~</b>$</span><input id="tin" aria-label="Type a terminal command" spellcheck="false"></form>
+      </div>
+    </div>
+    <div class="qk" id="qk"></div>
+  </div>
+</section>
+
+<section class="sec" id="skills" aria-labelledby="sH" style="padding-top:0">
+  <div class="wrap">
+    <div class="sh up"><h2 id="sH">Material <em>specs</em></h2><span class="n">Skills</span></div>
+    <div class="sk">
+      <div class="sb up"><span class="mono">Grade A</span><h3>Languages</h3><ul><li>Go <span>using</span></li><li>Python <span class="l">learning</span></li></ul></div>
+      <div class="sb up"><span class="mono">Grade A</span><h3>Concepts</h3><ul><li>String manipulation <span>using</span></li><li>Text processing <span>using</span></li><li>File handling <span>using</span></li><li>Number bases (hex, bin, oct) <span>using</span></li></ul></div>
+      <div class="sb up"><span class="mono">Grade A</span><h3>Tools</h3><ul><li>Terminal / CLI <span>using</span></li><li>Git &amp; GitHub <span>using</span></li></ul></div>
+      <div class="sb up"><span class="mono">Grade A</span><h3>Professional</h3><ul><li>Communication <span>strong</span></li><li>Collaboration <span>strong</span></li><li>Product management <span>strong</span></li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="journey" aria-labelledby="jH" style="padding-top:0">
+  <div class="wrap">
+    <div class="sh up"><h2 id="jH">The <em>journey</em></h2><span class="n">04 / Journey</span></div>
+    <div class="jr" id="jr"><span class="rail"><span id="rl"></span></span>
+      <div class="st up"><span class="dot">01</span><div><h3>B.Eng Civil Engineering</h3><p class="org">Delta State University</p></div><p>Class of 2025. Structural thinking, precise calculation and problem-solving under real constraints.</p></div>
+      <div class="st up"><span class="dot">02</span><div><h3>Learn2Earn Internship</h3><p class="org">Feb 2026 — present · 24 months</p></div><p>Hands-on Go projects in string manipulation, text processing, file handling and transformation functions, using Go's standard library — all from the terminal.</p></div>
+      <div class="st up"><span class="dot">03</span><div><h3>go-reloaded</h3><p class="org">2026 · Go</p></div><p>A text-correction tool that converts number bases and formats text — the first real tool built from scratch.</p></div>
+      <div class="st next up"><span class="dot">04</span><div><h3>Next stop: your team</h3><p class="org">AI engineering · cybersecurity</p></div><p>Looking for an internship where I can learn fast, contribute real work and grow into AI or security engineering.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ct" id="contact" aria-labelledby="cH">
+  <div class="wrap up">
+    <span class="mono">05 / Contact — open to internships &amp; relocation</span>
+    <h2 id="cH" style="margin-top:18px">Let's build<br><span class="o">something</span> that <em>holds.</em></h2>
+    <p>Hiring for an AI engineering or cybersecurity internship? I'd love to hear from you.</p>
+    <div class="mail"><a href="mailto:macsonobeko@gmail.com">macsonobeko@gmail.com</a><button type="button" id="copy">Copy</button></div>
+    <div class="soc"><a class="btn" href="https://linkedin.com/in/macson-obeko" target="_blank" rel="noopener">LinkedIn ↗</a><a class="btn" href="https://github.com/macsonfleek" target="_blank" rel="noopener">GitHub ↗</a><a class="btn p" href="cv.html">View CV →</a></div>
+  </div>
+</section>
+</main>
+<footer><span>© <span id="yr"></span> Macson Obeko</span><span>Drawn in Lagos · shipped on GitHub Pages</span><a href="#top" style="text-decoration:none">Back to top ↑</a></footer>
+
+<script>
+{
+/* ======== EDIT CONTENT HERE ======== */
+const ROLES = ["AI student engineer", "Go & Python developer", "terminal native", "future security engineer"];
+const STRIP = ["Go", "Python", "Terminal", "Text processing", "File handling", "AI engineering", "Cybersecurity"];
+const EMAIL = "macsonobeko@gmail.com";
+/* =================================== */
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
+const root = document.documentElement;
+$("yr").textContent = new Date().getFullYear();
+
+/* hero letters */
+document.querySelectorAll(".hero h1 .row").forEach((row, r) => {
+  const parts = row.innerHTML.split(/(<em>.*?<\/em>)/); let i = 0, out = "";
+  parts.forEach(p => {
+    if (p.startsWith("<em>")) out += `<span class="ch" style="transition-delay:${(r * 6 + i++) * 50 + 150}ms">${p}</span>`;
+    else out += [...p].map(c => `<span class="ch${r === 1 ? "" : ""}" style="transition-delay:${(r * 6 + i++) * 50 + 150}ms">${c}</span>`).join("");
+  });
+  row.innerHTML = out;
+});
+
+/* truss bridge that draws itself; joints become network nodes */
+(function buildTruss() {
+  const svg = $("truss"), W = 1400, H = 400, deck = 330, top = 170, n = 14, step = W / n;
+  let d = "", joints = [];
+  // deck + top chord (arched)
+  const archY = x => top + Math.pow((x - W / 2) / (W / 2), 2) * 90;
+  let deckPath = `M0 ${deck} L${W} ${deck}`, chord = "";
+  for (let i = 0; i <= n; i++) {
+    const x = i * step, y = archY(x);
+    chord += (i ? " L" : "M") + x + " " + y.toFixed(1);
+    joints.push([x, y]); joints.push([x, deck]);
+    d += ` M${x} ${deck} L${x} ${y.toFixed(1)}`;
+    if (i < n) { const x2 = (i + 1) * step; d += i % 2 ? ` M${x} ${y.toFixed(1)} L${x2} ${deck}` : ` M${x} ${deck} L${x2} ${archY(x2).toFixed(1)}`; }
+  }
+  const paths = [deckPath, chord, d, `M0 ${deck + 30} L${W} ${deck + 30}`];
+  svg.innerHTML = paths.map(p => `<path d="${p}"/>`).join("") + joints.map(([x, y]) => `<circle cx="${x}" cy="${y.toFixed(1)}" r="4"/>`).join("");
+  svg.querySelectorAll("path").forEach(p => { const L = Math.ceil(p.getTotalLength()); p.style.setProperty("--len", L); });
+  const circles = [...svg.querySelectorAll("circle")];
+  if (!calm) setInterval(() => { circles.forEach(c => c.classList.remove("hot")); for (let k = 0; k < 3; k++) circles[(Math.random() * circles.length) | 0].classList.add("hot"); }, 900);
+})();
+requestAnimationFrame(() => setTimeout(() => document.body.classList.add("ready"), 80));
+
+/* typed role */
+(function type() {
+  const el = $("typed"); if (calm) { el.textContent = ROLES[0]; return; }
+  let r = 0, i = 0, del = false;
+  (function tick() {
+    const w = ROLES[r]; el.textContent = w.slice(0, i);
+    if (!del && i < w.length) i++; else if (!del) { del = true; return setTimeout(tick, 1800); }
+    else if (i > 0) i--; else { del = false; r = (r + 1) % ROLES.length; }
+    setTimeout(tick, del ? 35 : 70);
+  })();
+})();
+
+/* strip */
+const st = STRIP.map(w => `<span>${esc(w)}<b>◆</b></span>`).join(""); $("strip").innerHTML = st + st;
+
+/* go-reloaded demo — mirrors his Go logic */
+function reload(text) {
+  const w = text.split(/\s+/).filter(Boolean), M = "\u0001", E = "\u0002";
+  const base = (tag, radix, re) => {
+    for (let i = 0; i < w.length; i++) if (w[i] === tag && i > 0) {
+      if (re.test(w[i - 1])) w[i - 1] = M + parseInt(w[i - 1], radix) + E;
+      w.splice(i, 1); i--;
+    }
+  };
+  base("(hex)", 16, /^[0-9a-f]+$/i); base("(bin)", 2, /^[01]+$/); base("(oct)", 8, /^[0-7]+$/);
+  for (let i = 0; i < w.length; i++) if (w[i] === "(up)" && i > 0) { w[i - 1] = M + w[i - 1].replace(/[\u0001\u0002]/g, "").toUpperCase() + E; w.splice(i, 1); i--; }
+  return esc(w.join(" ")).replace(/\u0001/g, "<mark>").replace(/\u0002/g, "</mark>");
+}
+const din = $("din"), dout = $("dout");
+const runDemo = () => { dout.innerHTML = reload(din.value) || "<span style='opacity:.5'>…</span>"; };
+din.addEventListener("input", runDemo); runDemo();
+const SAMPLES = [["hex", "1E (hex) files were added."], ["bin", "It has been 10 (bin) years."], ["oct", "Room 17 (oct) is free."], ["up", "Ready, set, go (up) !"]];
+$("dchips").innerHTML = SAMPLES.map(([k]) => `<button type="button" data-k="${k}">+ (${k})</button>`).join("");
+$("dchips").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; din.value = SAMPLES.find(s => s[0] === b.dataset.k)[1]; runDemo(); });
+
+/* terminal */
+const CMDS = {
+  help: () => `Available commands:\n  <span class="c">whoami</span>      who I am\n  <span class="c">about</span>       my story\n  <span class="c">ls</span>          list my projects\n  <span class="c">projects</span>    project details\n  <span class="c">skills</span>      what I work with\n  <span class="c">education</span>   degree\n  <span class="c">contact</span>     how to reach me\n  <span class="c">cv</span>          open my CV\n  <span class="c">date</span>        local time in Lagos\n  <span class="c">clear</span>       clear the screen`,
+  whoami: () => `<span class="h">Macson Obeko</span> — AI student engineer\nCivil Engineering graduate (2025) · Learn2Earn intern · Lagos, Nigeria`,
+  about: () => `I trained to design structures that carry load.\nNow I build software that holds — in Go and Python —\nheading for AI engineering or cybersecurity.`,
+  ls: () => `<span class="h">go-reloaded/</span>   <span class="h">EXTRA-FELLOW/</span>   cv.pdf   README.md`,
+  projects: () => `<span class="c">01 go-reloaded</span>   Go text-correction tool: hex/bin/oct → decimal, (up) casing\n<span class="c">02 EXTRA-FELLOW</span>  Month-one Go + terminal training log\n<span class="m">tip: scroll up to try go-reloaded live</span>`,
+  skills: () => `languages  Go · Python (learning)\nconcepts   strings · text processing · file handling · number bases\ntools      terminal · git · GitHub\npeople     communication · collaboration · product management`,
+  education: () => `B.Eng Civil Engineering — Delta State University (2025)`,
+  contact: () => `email     <a href="mailto:${EMAIL}">${EMAIL}</a>\nlinkedin  <a href="https://linkedin.com/in/macson-obeko" target="_blank" rel="noopener">linkedin.com/in/macson-obeko</a>\ngithub    <a href="https://github.com/macsonfleek" target="_blank" rel="noopener">github.com/macsonfleek</a>`,
+  cv: () => { setTimeout(() => { location.href = "cv.html"; }, 600); return "opening cv.html …"; },
+  date: () => new Intl.DateTimeFormat("en-GB", {dateStyle: "full", timeStyle: "short", timeZone: "Africa/Lagos"}).format(new Date()) + " (Lagos)",
+  sudo: a => a.join(" ") === "hire macson" ? `<span class="c">[sudo]</span> permission granted ✔\nsending offer letter … just kidding — email ${EMAIL} 😉` : `sudo: you can try <span class="c">sudo hire macson</span>`,
+  "cat": a => a[0] === "README.md" ? CMDS.about() : `cat: ${esc(a[0] || "")}: try "cat README.md"`
+};
+const tlog = $("tlog"), tin = $("tin"), tbody = $("tbody");
+function print(html) { const d = document.createElement("div"); d.className = "ln"; d.innerHTML = html; tlog.appendChild(d); tbody.scrollTop = tbody.scrollHeight; }
+function run(raw) {
+  const line = raw.trim(); print(`<span class="pr">macson@lagos:<b>~</b>$</span> ${esc(line)}`);
+  if (!line) return;
+  const [cmd, ...args] = line.split(/\s+/), c = cmd.toLowerCase();
+  if (c === "clear") { tlog.innerHTML = ""; return; }
+  print(CMDS[c] ? CMDS[c](args) : `command not found: ${esc(cmd)} — type <span class="c">help</span>`);
+}
+$("tform").addEventListener("submit", e => { e.preventDefault(); run(tin.value); tin.value = ""; });
+tbody.addEventListener("click", () => tin.focus({preventScroll: true}));
+$("qk").innerHTML = ["help", "whoami", "projects", "skills", "contact", "sudo hire macson"].map(c => `<button type="button">${c}</button>`).join("");
+$("qk").addEventListener("click", e => { const b = e.target.closest("button"); if (b) run(b.textContent); });
+print(`<span class="m">Last login: ${new Date().toDateString()} on ttys001</span>`);
+print(`Welcome. Type <span class="c">help</span> to explore, or tap a command below.`);
+let typedOnce = false;
+new IntersectionObserver(([e], ob) => {
+  if (!e.isIntersecting || typedOnce) return; typedOnce = true; ob.disconnect();
+  if (calm) return run("whoami");
+  let i = 0; const s = "whoami";
+  (function t() { tin.value = s.slice(0, ++i); if (i < s.length) setTimeout(t, 110); else setTimeout(() => { run(s); tin.value = ""; }, 350); })();
+}, {threshold: .5}).observe($("tbody"));
+
+/* reveal + counters */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold: .12});
+document.querySelectorAll(".up").forEach(el => io.observe(el));
+const cio = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return; cio.unobserve(e.target);
+  const el = e.target, to = +el.dataset.count, t0 = performance.now();
+  if (calm) { el.textContent = to; return; }
+  (function f(t) { const p = Math.min(1, (t - t0) / 1500); el.textContent = Math.round(to * (1 - (1 - p) ** 3)); if (p < 1) requestAnimationFrame(f); })(t0);
+}), {threshold: .5});
+document.querySelectorAll("[data-count]").forEach(el => cio.observe(el));
+
+/* copy email */
+$("copy").addEventListener("click", async () => { try { await navigator.clipboard.writeText(EMAIL); $("copy").textContent = "Copied ✓"; } catch (e) { $("copy").textContent = EMAIL; } setTimeout(() => $("copy").textContent = "Copy", 2200); });
+
+/* theme */
+$("tg").addEventListener("click", () => { const n = root.dataset.theme === "dark" ? "light" : "dark"; root.dataset.theme = n; try { localStorage.setItem("mo-theme", n); } catch (e) {} });
+
+/* crosshair cursor with coordinates */
+const xh = $("xh"), xy = $("xy");
+let mx = -100, my = -100, cx = -100, cy = -100;
+if (fine) {
+  addEventListener("pointermove", e => { mx = e.clientX; my = e.clientY; xh.classList.add("on"); });
+  document.documentElement.addEventListener("mouseleave", () => xh.classList.remove("on"));
+  document.addEventListener("pointerover", e => xh.classList.toggle("hov", !!e.target.closest("a,button,textarea,input")));
+}
+
+/* loop: nav, parallax, journey rail, cursor */
+const nav = $("nav"), pimg = $("pimg"), jr = $("jr"), rl = $("rl"), links = [...document.querySelectorAll(".nl a.hm")];
+let lastY = scrollY;
+function frame() {
+  const y = scrollY, dy = y - lastY; lastY = y;
+  nav.classList.toggle("solid", y > 40);
+  if (dy > 3 && y > 400) nav.classList.add("hide"); else if (dy < -3) nav.classList.remove("hide");
+  if (!calm && y < innerHeight) pimg.style.transform = `translateY(${y * .08}px) scale(1.06)`;
+  const r = jr.getBoundingClientRect(); rl.style.height = Math.min(100, Math.max(0, (innerHeight * .65 - r.top) / r.height * 100)) + "%";
+  if (fine) { cx += (mx - cx) * .25; cy += (my - cy) * .25; xh.style.transform = `translate(${cx}px,${cy}px) translate(-50%,-50%)`; xy.textContent = `x:${Math.round(mx)} y:${Math.round(my + y)}`; }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id)); }), {rootMargin: "-45% 0px -50% 0px"});
+document.querySelectorAll("section[id]").forEach(s => spy.observe(s));
+}
+</script>
+</body>
+</html>
